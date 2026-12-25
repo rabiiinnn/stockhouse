@@ -1,0 +1,9 @@
+@extends('layouts.app', ['title' => 'Products'])
+
+@section('content')
+<div class="flex items-center justify-between"><div><p class="text-sm text-slate-500">Inventory</p><h1 class="mt-1 text-3xl font-semibold">Products</h1></div><a href="{{ route('products.create') }}" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white">New product</a></div>
+@if (session('status'))<p class="mt-4 rounded bg-emerald-50 p-3 text-sm text-emerald-800">{{ session('status') }}</p>@endif
+<div class="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white"><table class="w-full text-left text-sm"><thead class="bg-slate-100 text-slate-600"><tr><th class="p-3">Product</th><th class="p-3">SKU</th><th class="p-3">Category</th><th class="p-3">Price (minor)</th><th class="p-3">Stock</th><th class="p-3"></th></tr></thead><tbody>
+@forelse ($products as $product)<tr class="border-t border-slate-100"><td class="p-3 font-medium">{{ $product->name }}</td><td class="p-3">{{ $product->sku }}</td><td class="p-3">{{ $product->category?->name ?? '—' }}</td><td class="p-3">{{ number_format($product->price_minor) }}</td><td class="p-3">{{ $product->stock_quantity }} @if($product->stock_quantity <= $product->low_stock_level)<span class="ml-1 rounded bg-amber-100 px-2 py-1 text-xs text-amber-800">Low</span>@endif</td><td class="p-3 text-right"><a class="underline" href="{{ route('products.stock.index', $product) }}">Stock</a><a class="ml-3 underline" href="{{ route('products.edit', $product) }}">Edit</a><form class="ml-3 inline" method="POST" action="{{ route('products.destroy', $product) }}">@csrf @method('DELETE')<button class="text-red-700 underline">Delete</button></form></td></tr>@empty<tr><td class="p-5 text-slate-500" colspan="6">No products yet.</td></tr>@endforelse
+</tbody></table></div><div class="mt-4">{{ $products->links() }}</div>
+@endsection
