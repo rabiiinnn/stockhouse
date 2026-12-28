@@ -39,6 +39,17 @@ class ApiAccessTest extends TestCase
         $this->actingAs($user, 'sanctum')->getJson('/api/v1/products/'.$ownProduct->id)->assertOk();
     }
 
+    public function test_api_hides_foreign_company_records_and_requires_authentication(): void
+    {
+        $user = User::factory()->create(['role' => UserRole::Admin]);
+        $foreignProduct = Product::factory()->create();
+        $foreignCustomer = Customer::factory()->create();
+
+        $this->getJson('/api/v1/products')->assertUnauthorized();
+        $this->actingAs($user, 'sanctum')->getJson('/api/v1/products/'.$foreignProduct->id)->assertNotFound();
+        $this->actingAs($user, 'sanctum')->getJson('/api/v1/customers/'.$foreignCustomer->id)->assertNotFound();
+    }
+
     public function test_api_uses_shared_sales_validation_and_sale_service(): void
     {
         $user = User::factory()->create(['role' => UserRole::Staff]);
