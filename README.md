@@ -2,7 +2,7 @@
 
 Stockroom is a small multi-company inventory and billing app built with Laravel 13, PHP 8.3+, MySQL, Blade, Tailwind CSS, Sanctum, and database queues. It is a portfolio project that demonstrates tenant isolation, role-based access, stock movements, transactional sales, invoices, and a versioned JSON API.
 
-## Features
+## Features-check -check
 
 - Company registration creates the first admin user.
 - Admins manage everything. Managers manage products, stock, sales, and reports. Staff manage customers and sales.
