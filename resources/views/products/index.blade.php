@@ -44,10 +44,10 @@
                         <td class="p-3 text-right whitespace-nowrap">
                             <a class="underline underline-offset-2" href="{{ route('products.stock.index', $product) }}">Stock</a>
                             <a class="ml-3 underline underline-offset-2" href="{{ route('products.edit', $product) }}">Edit</a>
-                            <form class="ml-3 inline" method="POST" action="{{ route('products.destroy', $product) }}">
+                            <form class="ml-3 inline" method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('Delete this product?')">
                                 @csrf
                                 @method('DELETE')
-                                <button class="text-red-700 underline underline-offset-2" aria-label="Delete {{ $product->name }}">Delete</button>
+                                <button type="submit" class="text-red-700 underline underline-offset-2" aria-label="Delete {{ $product->name }}">Delete</button>
                             </form>
                         </td>
                     </tr>
