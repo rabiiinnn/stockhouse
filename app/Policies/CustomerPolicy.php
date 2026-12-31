@@ -30,6 +30,8 @@ class CustomerPolicy
 
     public function delete(User $user, Customer $customer): bool
     {
-        return (int) $user->company_id === (int) $customer->company_id && $this->viewAny($user);
+        return (int) $user->company_id === (int) $customer->company_id
+            && $this->viewAny($user)
+            && ! $customer->sales()->exists();
     }
 }
