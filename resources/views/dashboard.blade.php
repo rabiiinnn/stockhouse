@@ -18,6 +18,7 @@
     @can('viewAny', App\Models\Product::class)<a href="{{ route('products.index') }}" class="rounded-lg border border-slate-200 bg-white p-5 hover:border-slate-400"><h2 class="font-medium">Products</h2><p class="mt-2 text-sm text-slate-500">Manage your catalog and stock levels.</p></a>@endcan
     @can('viewAny', App\Models\Customer::class)<a href="{{ route('customers.index') }}" class="rounded-lg border border-slate-200 bg-white p-5 hover:border-slate-400"><h2 class="font-medium">Customers</h2><p class="mt-2 text-sm text-slate-500">Manage your customer contacts.</p></a>@endcan
     @can('viewAny', App\Models\Sale::class)<a href="{{ route('sales.index') }}" class="rounded-lg border border-slate-200 bg-white p-5 hover:border-slate-400"><h2 class="font-medium">Sales</h2><p class="mt-2 text-sm text-slate-500">Create sales and view invoices.</p></a>@endcan
+    @if ($canSeeStock)<a href="{{ route('reports.sales') }}" class="rounded-lg border border-slate-200 bg-white p-5 hover:border-slate-400"><h2 class="font-medium">Sales report</h2><p class="mt-2 text-sm text-slate-500">Review sales totals over a date range.</p></a>@endif
 </div>
 @if ($canSeeStock)
     <section class="mt-8">
